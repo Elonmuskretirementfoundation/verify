@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text us about the Elon Musk Retirement Grant</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --ink: #1c2321;
+    --paper: #f6f4ef;
+    --line: #d8d3c7;
+    --accent: #2f5d50;
+    --accent-soft: #e4ede9;
+    --navy: #1c3a5e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 36px 32px 40px;
+    text-align: center;
+    background: white;
+  }
+
+  /* ---------- Logo ---------- */
+  .logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 28px;
+    min-height: 100px;
+    /* If your logo file has a grey background, uncomment the next two lines
+       and set the colour to match your image's background:
+       background: #a9adb2;
+       border-radius: 4px; */
+  }
+  .logo {
+    display: block;
+    max-width: 100%;
+    max-height: 110px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .logo-fallback {
+    display: none;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+
+  .eyebrow {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 400;
+    margin: 0 0 28px;
+  }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 16px 20px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    border-radius: 3px;
+    transition: opacity 0.15s ease;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.9; }
+
+  .fallback {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: none;
+  }
+  .fallback.show { display: block; }
+  #qrcode {
+    display: inline-block;
+    padding: 12px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin: 16px 0 4px;
+  }
+  #qrcode img, #qrcode canvas { display: block; }
+  .num {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    color: #555;
+    margin: 12px 0 0;
+  }
+  .hint {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    color: #888;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+  .copy-btn {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  .copy-btn:hover { opacity: 0.85; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-container">
+      <!-- Put the logo file next to this HTML file and keep the name in sync -->
+      <img
+        src="elon-musk-foundation-logo.png"
+        alt="Musk Foundation"
+        class="logo"
+        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
+
+      <!-- Graceful fallback so a broken image never shows -->
+      <svg id="logoFallback" class="logo-fallback" viewBox="0 0 300 120" role="img" aria-label="Musk Foundation">
+        <text x="150" y="66" text-anchor="middle"
+              font-family="Helvetica Neue, Arial, sans-serif"
+              font-size="52" font-weight="700" fill="#1c3a5e">MUSK</text>
+        <text x="150" y="96" text-anchor="middle"
+              font-family="Helvetica Neue, Arial, sans-serif"
+              font-size="18" font-weight="400" letter-spacing="5" fill="#1c3a5e">FOUNDATION</text>
+      </svg>
+    </div>
+
+    <p class="eyebrow">Elon Musk Retirement Grant</p>
+    <h1>Contact Administrator to Apply.</h1>
+    <a id="smsBtn" class="btn" href="#">Contact Now</a>
+
+    <div id="fallback" class="fallback">
+      <div id="qrcode"></div>
+      <p class="num">+1 (626) 539-4206</p>
+      <p class="hint">
+        Scan with your phone's camera to open a pre-filled text message.
+        Or copy the number and message below.
+      </p>
+      <button class="copy-btn" onclick="copyMsg(this)">Copy message text</button>
+    </div>
+  </div>
+
+<script>
+  const phone   = "+16265394206";
+  const message = "What is required to finalize my retirement grant process?";
+
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+  // iPadOS in desktop mode reports as Mac, so also check for touch support
+  const isIOS = (/iPad|iPhone|iPod/.test(ua) ||
+                 (ua.includes('Macintosh') && navigator.maxTouchPoints > 1)) &&
+                 !window.MSStream;
+  const isAndroid = /android/i.test(ua);
+  const isMobileOS = isIOS || isAndroid;
+
+  const btn      = document.getElementById('smsBtn');
+  const fallback = document.getElementById('fallback');
+
+  // iOS wants '&' before the body, Android wants '?'
+  const separator = isIOS ? '&' : '?';
+  const smsHref = `sms:${phone}${separator}body=${encodeURIComponent(message)}`;
+
+  btn.href = smsHref;
+
+  // On desktop the sms: link is unreliable, so show the QR code as well.
+  if (!isMobileOS) {
+    fallback.classList.add('show');
+    new QRCode(document.getElementById('qrcode'), {
+      text: smsHref,
+      width: 160,
+      height: 160,
+      colorDark: "#1c2321",
+      colorLight: "#ffffff"
+    });
+  }
+
+  async function copyMsg(button) {
+    const text = `${phone} — ${message}`;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      // Fallback for browsers without the async clipboard API
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+    }
+    const original = button.textContent;
+    button.textContent = "Copied!";
+    setTimeout(() => { button.textContent = original; }, 1500);
+  }
+</script>
+</body>
+</html>
