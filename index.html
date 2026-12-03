@@ -1,231 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Text us about the Elon Musk Retirement Grant</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>
-  :root {
-    --ink: #1c2321;
-    --paper: #f6f4ef;
-    --line: #d8d3c7;
-    --accent: #2f5d50;
-    --accent-soft: #e4ede9;
-    --navy: #1c3a5e;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Georgia', 'Iowan Old Style', serif;
-    padding: 24px;
-  }
-  .card {
-    width: 100%;
-    max-width: 420px;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 36px 32px 40px;
-    text-align: center;
-    background: white;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Elon Musk Retirement Grant</title>
+  <style>
+    : :root {
+      --ink: #1c2321;
+      --paper: #f6f4ef;
+      --line: #d8d3c7;
+      --accent: #2f5d50;
+      --accent-soft: #e4ede9;
+      --navy: #1c3a5e;
+    }
 
-  /* ---------- Logo ---------- */
-  .logo-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 0 28px;
-    min-height: 100px;
-    /* If your logo file has a grey background, uncomment the next two lines
-       and set the colour to match your image's background:
-       background: #a9adb2;
-       border-radius: 4px; */
-  }
-  .logo {
-    display: block;
-    max-width: 100%;
-    max-height: 110px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-  }
-  .logo-fallback {
-    display: none;
-    width: 100%;
-    max-width: 260px;
-    height: auto;
-  }
+    * { box-sizing: border-box; }
 
-  .eyebrow {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 12px;
-  }
-  h1 {
-    font-size: 22px;
-    line-height: 1.35;
-    font-weight: 400;
-    margin: 0 0 28px;
-  }
-  .btn {
-    display: inline-block;
-    width: 100%;
-    padding: 16px 20px;
-    background: var(--accent);
-    color: white;
-    text-decoration: none;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 16px;
-    border-radius: 3px;
-    transition: opacity 0.15s ease;
-    border: none;
-    cursor: pointer;
-  }
-  .btn:hover { opacity: 0.9; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Iowan Old Style", serif;
+      padding: 24px;
+    }
 
-  .fallback {
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    display: none;
-  }
-  .fallback.show { display: block; }
-  #qrcode {
-    display: inline-block;
-    padding: 12px;
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    margin: 16px 0 4px;
-  }
-  #qrcode img, #qrcode canvas { display: block; }
-  .num {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 15px;
-    color: #555;
-    margin: 12px 0 0;
-  }
-  .hint {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    color: #888;
-    margin-top: 16px;
-    line-height: 1.5;
-  }
-  .copy-btn {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    color: var(--accent);
-    background: var(--accent-soft);
-    border: none;
-    padding: 8px 14px;
-    border-radius: 3px;
-    cursor: pointer;
-    margin-top: 14px;
-  }
-  .copy-btn:hover { opacity: 0.85; }
-</style>
+    .card {
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 36px 32px 40px;
+      text-align: center;
+      background: #fff;
+      box-shadow: 0 8px 28px rgba(28, 35, 33, 0.06);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+      margin: 0 0 28px;
+    }
+
+    .logo-fallback {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--accent);
+      color: #fff;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: #244a40; }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible,
+    .copy-btn:focus-visible {
+      outline: 3px solid rgba(47, 93, 80, 0.35);
+      outline-offset: 3px;
+    }
+
+    .fallback {
+      display: none;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .fallback.show { display: block; }
+
+    #qrcode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 184px;
+      width: 184px;
+      margin: 16px auto 4px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    #qrcode canvas,
+    #qrcode img {
+      display: block;
+      max-width: 160px;
+      height: auto;
+    }
+
+    .qr-link {
+      color: var(--navy);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    .num {
+      margin: 12px 0 0;
+      color: #555;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+    }
+
+    .hint {
+      margin: 16px 0 0;
+      color: #777;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      margin-top: 14px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 8px 14px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #d7e6df; }
+
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      .card { padding: 28px 20px 32px; }
+      .logo-container { margin-bottom: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <div class="card">
+  <main class="card" aria-labelledby="page-title">
     <div class="logo-container">
-      <!-- Put the logo file next to this HTML file and keep the name in sync -->
-      <img
-        src="elon-musk-foundation-logo.png"
-        alt="Musk Foundation"
-        class="logo"
-        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';">
-
-      <!-- Graceful fallback so a broken image never shows -->
-      <svg id="logoFallback" class="logo-fallback" viewBox="0 0 300 120" role="img" aria-label="Musk Foundation">
-        <text x="150" y="66" text-anchor="middle"
-              font-family="Helvetica Neue, Arial, sans-serif"
-              font-size="52" font-weight="700" fill="#1c3a5e">MUSK</text>
-        <text x="150" y="96" text-anchor="middle"
-              font-family="Helvetica Neue, Arial, sans-serif"
-              font-size="18" font-weight="400" letter-spacing="5" fill="#1c3a5e">FOUNDATION</text>
+      <svg class="logo-fallback" viewBox="0 0 300 120" role="img" aria-label="Musk Foundation">
+        <text x="150" y="66" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" fill="#1c3a5e">MUSK</text>
+        <text x="150" y="96" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="400" letter-spacing="5" fill="#1c3a5e">FOUNDATION</text>
       </svg>
     </div>
 
     <p class="eyebrow">Elon Musk Retirement Grant</p>
-    <h1>Contact Administrator to Apply.</h1>
-    <a id="smsBtn" class="btn" href="#">Contact Now</a>
+    <h1 id="page-title">Contact Administrator to Apply.</h1>
+    <a id="smsBtn" class="btn" href="sms:+16265394206">Contact Now</a>
 
     <div id="fallback" class="fallback">
-      <div id="qrcode"></div>
+      <div id="qrcode" aria-label="QR code for text message">
+        <a id="qrLink" class="qr-link" href="sms:+16265394206">Open text message</a>
+      </div>
       <p class="num">+1 (626) 539-4206</p>
-      <p class="hint">
-        Scan with your phone's camera to open a pre-filled text message.
-        Or copy the number and message below.
-      </p>
-      <button class="copy-btn" onclick="copyMsg(this)">Copy message text</button>
+      <p class="hint">Scan with your phone's camera to open a pre-filled text message.<br>Or copy the number and message below.</p>
+      <button id="copyBtn" class="copy-btn" type="button">Copy message text</button>
     </div>
-  </div>
+  </main>
 
-<script>
-  const phone   = "+16265394206";
-  const message = "How can I apply for the retirement grant?";
+  <script>
+    (() => {
+      "use strict";
 
-  const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const phone = "+16265394206";
+      const displayPhone = "+1 (626) 539-4206";
+      const message = "How can I apply for the retirement grant?";
+      const ua = navigator.userAgent || navigator.vendor || "";
 
-  // iPadOS in desktop mode reports as Mac, so also check for touch support
-  const isIOS = (/iPad|iPhone|iPod/.test(ua) ||
-                 (ua.includes('Macintosh') && navigator.maxTouchPoints > 1)) &&
-                 !window.MSStream;
-  const isAndroid = /android/i.test(ua);
-  const isMobileOS = isIOS || isAndroid;
+      const isIOS = (/iPad|iPhone|iPod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
+        !window.MSStream;
+      const isAndroid = /Android/i.test(ua);
 
-  const btn      = document.getElementById('smsBtn');
-  const fallback = document.getElementById('fallback');
+      const separator = isAndroid ? "?" : "&";
+      const smsHref = `sms:${phone}${separator}body=${encodeURIComponent(message)}`;
 
-  // iOS wants '&' before the body, Android wants '?'
-  const separator = isIOS ? '&' : '?';
-  const smsHref = `sms:${phone}${separator}body=${encodeURIComponent(message)}`;
+      const btn = document.getElementById("smsBtn");
+      const qrLink = document.getElementById("qrLink");
+      const fallback = document.getElementById("fallback");
 
-  btn.href = smsHref;
+      btn.href = smsHref;
+      qrLink.href = smsHref;
 
-  // On desktop the sms: link is unreliable, so show the QR code as well.
-  if (!isMobileOS) {
-    fallback.classList.add('show');
-    new QRCode(document.getElementById('qrcode'), {
-      text: smsHref,
-      width: 160,
-      height: 160,
-      colorDark: "#1c2321",
-      colorLight: "#ffffff"
-    });
-  }
+      if (!isIOS && !isAndroid) {
+        fallback.classList.add("show");
+        qrLink.textContent = "No QR library loaded — tap here";
 
-  async function copyMsg(button) {
-    const text = `${phone} — ${message}`;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (err) {
-      // Fallback for browsers without the async clipboard API
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'absolute';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      ta.remove();
-    }
-    const original = button.textContent;
-    button.textContent = "Copied!";
-    setTimeout(() => { button.textContent = original; }, 1500);
-  }
-</script>
+        const qrScript = document.createElement("script");
+        qrScript.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+        qrScript.async = true;
+        qrScript.onload = () => {
+          if (typeof QRCode !== "undefined") {
+            document.getElementById("qrcode").replaceChildren();
+            new QRCode(document.getElementById("qrcode"), {
+              text: smsHref,
+              width: 160,
+              height: 160,
+              correctLevel: QRCode.CorrectLevel.H
+            });
+          }
+        };
+        document.head.appendChild(qrScript);
+      }
+
+      document.getElementById("copyBtn").addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        const text = `${displayPhone} — ${message}`;
+
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          textarea.remove();
+        }
+
+        const original = button.textContent;
+        button.textContent = "Copied!";
+        window.setTimeout(() => { button.textContent = original; }, 1500);
+      });
+    })();
+  </script>
 </body>
 </html>
